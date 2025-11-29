@@ -1,4 +1,3 @@
-//your JS code here. If required.
 // Create form elements dynamically
 const body = document.body;
 
@@ -51,47 +50,51 @@ form.appendChild(submitBtn);
 
 body.appendChild(form);
 
-// Existing User button (hidden initially)
+// Existing User Login Button (hidden initially)
 const existingBtn = document.createElement("button");
 existingBtn.id = "existing";
 existingBtn.textContent = "Login as existing user";
 existingBtn.style.display = "none";
 body.appendChild(existingBtn);
 
-// Check if credentials exist in localStorage
+// Function to check if credentials exist in localStorage
 function checkExistingUser() {
-  const savedUsername = localStorage.getItem("username");
-  const savedPassword = localStorage.getItem("password");
-  if (savedUsername && savedPassword) {
-    existingBtn.style.display = "inline-block";
-  } else {
-    existingBtn.style.display = "none";
-  }
+    const savedUsername = localStorage.getItem("username");
+    const savedPassword = localStorage.getItem("password");
+
+    if (savedUsername && savedPassword) {
+        existingBtn.style.display = "inline-block";
+    } else {
+        existingBtn.style.display = "none";
+    }
 }
 
-// Submit form behavior
+// Form Submit Behavior
 form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const username = usernameInput.value;
-  const password = passwordInput.value;
+    e.preventDefault();
 
-  alert(`Logged in as ${username}`);
+    const username = usernameInput.value.trim();
+    const password = passwordInput.value.trim();
 
-  if (checkbox.checked) {
-    localStorage.setItem("username", username);
-    localStorage.setItem("password", password);
-  } else {
-    localStorage.removeItem("username");
-    localStorage.removeItem("password");
-  }
+    alert(`Logged in as ${username}`);
 
-  checkExistingUser();
+    if (checkbox.checked) {
+        // Save credentials
+        localStorage.setItem("username", username);
+        localStorage.setItem("password", password);
+    } else {
+        // Remove saved credentials
+        localStorage.removeItem("username");
+        localStorage.removeItem("password");
+    }
+
+    checkExistingUser();
 });
 
-// Existing user login behavior
+// Existing User Login
 existingBtn.addEventListener("click", () => {
-  const savedUsername = localStorage.getItem("username");
-  alert(`Logged in as ${savedUsername}`);
+    const savedUsername = localStorage.getItem("username");
+    alert(`Logged in as ${savedUsername}`);
 });
 
 // Initialize on page load
